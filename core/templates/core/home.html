@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-white fw-bold">Welcome to Our Barbershop</h1>
+        <h2 class="lead text-light">Fresh cuts. Clean fades. Professional barbers.</h2>
+        <a href="{% url 'book' %}" class="btn btn-primary btn-lg mt-3">Book an Appointment</a>
+    </div>
+
+    <!-- Services Preview -->
+    <div class="row text-center mb-5">
+        <h2 class="text-white mb-4">Our Services</h2>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h4>Haircuts</h4>
+                <p>Classic, modern, and everything in between.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h4>Beard Trims</h4>
+                <p>Sharp lines and clean shaping.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h4>Hot Towel Shaves</h4>
+                <p>A relaxing, premium grooming experience.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barbers Preview -->
+    <div class="text-center">
+        <h2 class="text-white mb-4">Meet Our Barbers</h2>
+        <p class="text-light mb-4">Skilled professionals ready to give you your best look.</p>
+        <a href="{% url 'barbers' %}" class="btn btn-outline-light">View Barbers</a>
+    </div>
+
+</div>
+{% endblock %}

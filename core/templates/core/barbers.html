@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<h1 class="text-center mb-4">Meet Our Barbers</h1>
+
+<div class="row">
+    {% for barber in barbers %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+        
+        {% if barber.image %}
+            <img src="{{ barber.image.url }}" class="card-img-top" alt="{{ barber.name }}">
+        {% else %}
+            <img src="{% static 'core/images/barber image 2.jpg' %}" class="card-img-top" alt="Placeholder">
+        {% endif %}
+           
+
+            <div class="card-body">
+                <h4 class="card-title">{{ barber.name }}</h4>
+
+                <p class="card-text">
+                    <strong>Specialty:</strong> {{ barber.specialty }}<br>
+                    <strong>Experience:</strong> {{ barber.experience_years }} years
+                </p>
+
+                <p>{{ barber.bio }}</p>
+                <a href="{% url 'barber_detail' barber.id %}" class="stretched-link"></a>
+
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

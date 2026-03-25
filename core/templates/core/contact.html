@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-white mb-4">Contact Us</h2>
+
+    <div class="card p-4 shadow mb-4">
+    <h4 class="mb-3">Contact Information</h4>
+
+    <p><strong>Phone:</strong> {{ site_settings.phone_number }}</p>
+    <p><strong>Address:</strong> {{ site_settings.address }}</p>
+
+</div>
+
+    <div class="card p-4 shadow">
+        <p class="mb-3">Have questions or want to get in touch? Fill out the form below.</p>
+
+        <form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Your Name</label>
+        <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Your Email</label>
+        <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Message</label>
+        <textarea name="message" class="form-control" rows="4" placeholder="Write your message" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send Message</button>
+</form>
+    </div>
+</div>
+{% endblock %}

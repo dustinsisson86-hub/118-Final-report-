@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">Our Services</h1>
+
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm service-card">
+
+            {% if service.image %}
+                <img src="{{ service.image.url }}" class="service-img" alt="{{ service.name }}">
+            {% else %}
+                <img src="{% static 'images/default-service.png' %}" class="service-img" alt="Default service image">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ service.name }}</h5>
+                <p class="card-text">${{ service.price }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
